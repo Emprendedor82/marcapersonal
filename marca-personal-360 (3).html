@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marca Personal 360°</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #f8f6ff 0%, #fff8f5 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            color: #1a1a1a;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 600px;
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .screen {
+            display: none;
+            padding: 48px 36px;
+            flex: 1;
+            animation: fadeIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .screen.active {
+            display: flex;
+            flex-direction: column;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .screen-intro {
+            justify-content: center;
+            text-align: center;
+        }
+
+        .title {
+            font-family: 'Sora', sans-serif;
+            font-size: 36px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 16px;
+            line-height: 1.15;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            font-size: 17px;
+            color: #5a5a5a;
+            margin-bottom: 48px;
+            line-height: 1.7;
+            font-weight: 400;
+            letter-spacing: -0.2px;
+        }
+
+        .guide-text {
+            font-size: 15px;
+            color: #7a7a7a;
+            margin-bottom: 32px;
+            font-style: italic;
+            font-weight: 400;
+        }
+
+        .form-group {
+            margin-bottom: 28px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 15px;
+            font-weight: 600;
+            color: #2a2a2a;
+            margin-bottom: 10px;
+            letter-spacing: -0.3px;
+        }
+
+        input[type="text"],
+        textarea {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1.5px solid #e5e5e5;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 15px;
+            color: #2a2a2a;
+            transition: all 0.25s ease;
+            background: #fafafa;
+        }
+
+        input[type="text"]:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #c41e3a;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(196, 30, 58, 0.08);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 88px;
+            font-family: inherit;
+        }
+
+        button {
+            width: 100%;
+            padding: 16px 20px;
+            background: linear-gradient(135deg, #c41e3a 0%, #a01730 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            margin-top: auto;
+            letter-spacing: -0.3px;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px rgba(196, 30, 58, 0.25);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .companion-block {
+            background: linear-gradient(135deg, #fafafa 0%, #f5f5f5 100%);
+            border: 1.5px solid #f0f0f0;
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 20px;
+        }
+
+        .companion-title {
+            font-size: 12px;
+            font-weight: 700;
+            color: #c41e3a;
+            margin-bottom: 18px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .comparison-section {
+            margin-bottom: 36px;
+        }
+
+        .comparison-title {
+            font-family: 'Sora', sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 18px;
+            letter-spacing: -0.3px;
+        }
+
+        .comparison-content {
+            background: #f8f8f8;
+            border-left: 4px solid #c41e3a;
+            padding: 18px;
+            border-radius: 12px;
+            font-size: 15px;
+            line-height: 1.7;
+            color: #3a3a3a;
+        }
+
+        .response-item {
+            background: white;
+            padding: 14px 16px;
+            margin-bottom: 12px;
+            border-radius: 10px;
+            border: 1.5px solid #f0f0f0;
+            font-size: 14px;
+            color: #3a3a3a;
+            transition: all 0.2s ease;
+        }
+
+        .response-item:hover {
+            border-color: #e5e5e5;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+
+        .insight-input {
+            width: 100%;
+            padding: 16px;
+            border: 1.5px solid #e5e5e5;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 15px;
+            resize: vertical;
+            min-height: 100px;
+            margin-top: 16px;
+        }
+
+        .insight-input:focus {
+            outline: none;
+            border-color: #c41e3a;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(196, 30, 58, 0.08);
+        }
+
+        .brand-statement {
+            background: linear-gradient(135deg, #f8f6ff 0%, #f5f5ff 100%);
+            padding: 16px;
+            border-radius: 12px;
+            margin-top: 12px;
+            font-size: 15px;
+            line-height: 1.7;
+            color: #3a3a3a;
+        }
+
+        .analysis-screen {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .analysis-title {
+            font-family: 'Sora', sans-serif;
+            font-size: 32px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 16px;
+            letter-spacing: -0.5px;
+        }
+
+        .analysis-subtitle {
+            font-size: 15px;
+            color: #6a6a6a;
+            margin-bottom: 48px;
+            line-height: 1.7;
+            font-weight: 400;
+        }
+
+        .progress-container {
+            width: 100%;
+            height: 6px;
+            background: #e8e8e8;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 40px;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #c41e3a 0%, #a01730 100%);
+            width: 0%;
+            transition: width 0.3s linear;
+            border-radius: 10px;
+        }
+
+        .status-messages {
+            min-height: 40px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .status-message {
+            opacity: 0;
+            animation: slideIn 0.4s ease-out forwards;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .report-screen {
+            padding: 0;
+            overflow-y: auto;
+        }
+
+        .report-header {
+            background: linear-gradient(135deg, #c41e3a 0%, #a01730 100%);
+            color: white;
+            padding: 48px 36px;
+            text-align: center;
+        }
+
+        .report-headline {
+            font-family: 'Sora', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            line-height: 1.2;
+            letter-spacing: -0.5px;
+        }
+
+        .report-content {
+            padding: 48px 36px;
+        }
+
+        .report-section {
+            margin-bottom: 36px;
+        }
+
+        .report-section-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: #c41e3a;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            margin-bottom: 14px;
+        }
+
+        .report-section-text {
+            font-size: 15px;
+            line-height: 1.8;
+            color: #3a3a3a;
+            font-weight: 400;
+        }
+
+        .score-card {
+            background: linear-gradient(135deg, #c41e3a 0%, #a01730 100%);
+            color: white;
+            padding: 32px;
+            border-radius: 16px;
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .score-label {
+            font-size: 12px;
+            opacity: 0.85;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        .score-number {
+            font-family: 'Sora', sans-serif;
+            font-size: 56px;
+            font-weight: 700;
+            margin-bottom: 6px;
+            letter-spacing: -1px;
+        }
+
+        .score-text {
+            font-size: 14px;
+            opacity: 0.85;
+            font-weight: 500;
+        }
+
+        .brand-statement-card {
+            background: linear-gradient(135deg, #f5f3ff 0%, #f8f6ff 100%);
+            border: 2px solid #c41e3a;
+            border-radius: 16px;
+            padding: 32px;
+            text-align: center;
+            margin-bottom: 36px;
+        }
+
+        .brand-statement-label {
+            font-size: 12px;
+            font-weight: 700;
+            color: #c41e3a;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            margin-bottom: 16px;
+        }
+
+        .brand-statement-text {
+            font-family: 'Sora', sans-serif;
+            font-size: 17px;
+            font-weight: 600;
+            color: #1a1a1a;
+            line-height: 1.7;
+            letter-spacing: -0.3px;
+        }
+
+        .recommendations {
+            background: linear-gradient(135deg, #fafafa 0%, #f5f5f5 100%);
+            border-left: 4px solid #c41e3a;
+            padding: 28px;
+            border-radius: 12px;
+            margin-bottom: 36px;
+        }
+
+        .recommendations-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: #c41e3a;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            margin-bottom: 18px;
+        }
+
+        .recommendation-item {
+            font-size: 15px;
+            line-height: 1.8;
+            color: #3a3a3a;
+            margin-bottom: 14px;
+            padding-left: 18px;
+            position: relative;
+            font-weight: 400;
+        }
+
+        .recommendation-item:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #c41e3a;
+            font-weight: 700;
+        }
+
+        .recommendation-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .closing-statement {
+            background: linear-gradient(135deg, #f8f6ff 0%, #f5f5ff 100%);
+            border-radius: 12px;
+            padding: 28px;
+            font-size: 15px;
+            line-height: 1.8;
+            color: #3a3a3a;
+            font-style: italic;
+            margin-bottom: 36px;
+            text-align: center;
+            font-weight: 400;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .button-group button {
+            flex: 1;
+        }
+
+        .button-secondary {
+            background: white;
+            color: #c41e3a;
+            border: 2px solid #c41e3a;
+            font-weight: 600;
+        }
+
+        .button-secondary:hover {
+            background: #fff8f7;
+            box-shadow: 0 4px 12px rgba(196, 30, 58, 0.15);
+        }
+
+        .error-message {
+            background: #fcebeb;
+            color: #a32d2d;
+            padding: 14px 16px;
+            border-radius: 10px;
+            font-size: 14px;
+            margin-bottom: 16px;
+            border: 1.5px solid #f09595;
+        }
+
+        .flex-spacer {
+            flex: 1;
+        }
+
+        .button-download-pdf {
+            background: linear-gradient(135deg, #2d5016 0%, #1f3810 100%);
+            color: white;
+            border: none;
+            padding: 16px 20px;
+            font-size: 15px;
+            font-weight: 600;
+            border-radius: 12px;
+            cursor: pointer;
+            width: 100%;
+            margin-bottom: 12px;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            letter-spacing: -0.3px;
+        }
+
+        .button-download-pdf:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px rgba(45, 80, 22, 0.25);
+        }
+
+        .button-download-pdf:active {
+            transform: translateY(0);
+        }
+
+        .pdf-icon {
+            font-size: 16px;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                border-radius: 0;
+                min-height: 100vh;
+            }
+
+            .screen {
+                padding: 36px 20px;
+            }
+
+            .title {
+                font-size: 28px;
+                margin-bottom: 12px;
+            }
+
+            .subtitle {
+                font-size: 15px;
+                margin-bottom: 36px;
+            }
+
+            .report-header,
+            .report-content {
+                padding: 32px 20px;
+            }
+
+            .report-headline {
+                font-size: 24px;
+            }
+
+            .guide-text {
+                font-size: 14px;
+                margin-bottom: 24px;
+            }
+
+            .form-group {
+                margin-bottom: 20px;
+            }
+
+            .form-group label {
+                font-size: 14px;
+                margin-bottom: 8px;
+            }
+
+            input[type="text"],
+            textarea {
+                padding: 12px 14px;
+                font-size: 14px;
+            }
+
+            .comparison-title {
+                font-size: 16px;
+            }
+
+            .score-number {
+                font-size: 48px;
+            }
+        }
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- PANTALLA 1: INTRO -->
+        <div class="screen screen-intro active" data-screen="intro">
+            <div>
+                <h1 class="title">Marca Personal 360°</h1>
+                <p class="subtitle">No es lo que tú dices.<br>Es lo que otros recuerdan de ti.</p>
+            </div>
+            <button onclick="goToScreen('autopercepcion')">Comenzar</button>
+        </div>
+
+        <!-- PANTALLA 2: AUTOPERCEPCIÓN -->
+        <div class="screen" data-screen="autopercepcion">
+            <h1 class="title">Autopercepción</h1>
+            <p class="guide-text">Responde rápido. No busques que suene perfecto.</p>
+
+            <div class="flex-spacer" style="overflow-y: auto;">
+                <div class="form-group">
+                    <label>¿Por qué un cliente debería elegirte?</label>
+                    <textarea id="respuesta1" placeholder="Escribe tu respuesta aquí..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>¿Qué haces mejor que otros asesores?</label>
+                    <textarea id="respuesta2" placeholder="Escribe tu respuesta aquí..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>¿Qué tipo de cliente conectaría más contigo?</label>
+                    <textarea id="respuesta3" placeholder="Escribe tu respuesta aquí..."></textarea>
+                </div>
+            </div>
+
+            <button onclick="validarAutopercepcion()">Continuar</button>
+        </div>
+
+        <!-- PANTALLA 3: FEEDBACK DE COMPAÑEROS -->
+        <div class="screen" data-screen="feedback">
+            <h1 class="title">Feedback de Compañeros</h1>
+            <p class="guide-text">Levántate y pregúntale a 3 compañeros. Escribe EXACTAMENTE lo que te digan.</p>
+
+            <div style="overflow-y: auto; flex: 1;">
+                <!-- Compañero 1 -->
+                <div class="companion-block">
+                    <div class="companion-title">Compañero 1</div>
+                    <div class="form-group" style="margin-bottom: 12px;">
+                        <label>Nombre</label>
+                        <input type="text" id="comp1_nombre" placeholder="Nombre del compañero">
+                    </div>
+                    <div class="form-group" style="margin-bottom: 12px;">
+                        <label>¿En qué confiarías en mí como asesor?</label>
+                        <textarea id="comp1_respuesta1" placeholder="Respuesta..."></textarea>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 12px;">
+                        <label>¿Qué me hace diferente?</label>
+                        <textarea id="comp1_respuesta2" placeholder="Respuesta..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>¿Qué debería mejorar?</label>
+                        <textarea id="comp1_respuesta3" placeholder="Respuesta..."></textarea>
+                    </div>
+                </div>
+
+                <!-- Compañero 2 -->
+                <div class="companion-block">
+                    <div class="companion-title">Compañero 2</div>
+                    <div class="form-group" style="margin-bottom: 12px;">
+                        <label>Nombre</label>
+                        <input type="text" id="comp2_nombre" placeholder="Nombre del compañero">
+                    </div>
+                    <div class="form-group" style="margin-bottom: 12px;">
+                        <label>¿En qué confiarías en mí como asesor?</label>
+                        <textarea id="comp2_respuesta1" placeholder="Respuesta..."></textarea>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 12px;">
+                        <label>¿Qué me hace diferente?</label>
+                        <textarea id="comp2_respuesta2" placeholder="Respuesta..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>¿Qué debería mejorar?</label>
+                        <textarea id="comp2_respuesta3" placeholder="Respuesta..."></textarea>
+                    </div>
+                </div>
+
+                <!-- Compañero 3 -->
+                <div class="companion-block">
+                    <div class="companion-title">Compañero 3</div>
+                    <div class="form-group" style="margin-bottom: 12px;">
+                        <label>Nombre</label>
+                        <input type="text" id="comp3_nombre" placeholder="Nombre del compañero">
+                    </div>
+                    <div class="form-group" style="margin-bottom: 12px;">
+                        <label>¿En qué confiarías en mí como asesor?</label>
+                        <textarea id="comp3_respuesta1" placeholder="Respuesta..."></textarea>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 12px;">
+                        <label>¿Qué me hace diferente?</label>
+                        <textarea id="comp3_respuesta2" placeholder="Respuesta..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>¿Qué debería mejorar?</label>
+                        <textarea id="comp3_respuesta3" placeholder="Respuesta..."></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <button onclick="validarFeedback()">Continuar</button>
+        </div>
+
+        <!-- PANTALLA 4: ESPEJO / INSIGHT -->
+        <div class="screen" data-screen="espejo">
+            <h1 class="title">El Espejo</h1>
+            <p class="guide-text">Compara cómo te ves vs. cómo te ven.</p>
+
+            <div style="overflow-y: auto; flex: 1; margin-bottom: 24px;">
+                <div class="comparison-section">
+                    <div class="comparison-title">📌 Esto es lo que tú crees de ti</div>
+                    <div id="autopercepciones-display"></div>
+                </div>
+
+                <div class="comparison-section">
+                    <div class="comparison-title">👥 Esto es lo que otros ven en ti</div>
+                    <div id="feedback-display"></div>
+                </div>
+
+                <div class="form-group">
+                    <label style="font-weight: 700; font-size: 15px;">¿Qué patrón ves? ¿Qué se repite?</label>
+                    <textarea class="insight-input" id="patron-insight" placeholder="Observa los patrones y escribe tus hallazgos..."></textarea>
+                </div>
+            </div>
+
+            <button onclick="validarEspejo()">Continuar</button>
+        </div>
+
+        <!-- PANTALLA 5: CONSTRUCCIÓN DE MARCA PERSONAL -->
+        <div class="screen" data-screen="construccion">
+            <h1 class="title">Tu Marca Personal</h1>
+            <p class="guide-text">Ahora construye una versión más clara y más real.</p>
+
+            <div style="overflow-y: auto; flex: 1;">
+                <div class="form-group">
+                    <label>Completa esta frase:</label>
+                    <div style="background: #f5f3ff; padding: 16px; border-radius: 8px; margin-bottom: 12px;">
+                        <p style="font-size: 14px; color: #666; margin-bottom: 12px;">Soy el asesor que</p>
+                        <textarea id="frase-marca" placeholder="[completa con lo que haces] para [completa a quién sirves] porque [completa tu razón]" style="margin: 0;"></textarea>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>En una frase simple, ¿por qué deberían elegirte?</label>
+                    <textarea id="frase-simple" placeholder="Tu respuesta aquí..."></textarea>
+                </div>
+            </div>
+
+            <button onclick="validarConstruccion()">Analizar mis resultados</button>
+        </div>
+
+        <!-- PANTALLA 6: ANÁLISIS (ANÁLISIS FICTICIO) -->
+        <div class="screen analysis-screen" data-screen="analisis">
+            <div class="analysis-title">Analizando tu marca personal…</div>
+            <div class="progress-container">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+            <div class="status-messages" id="status-messages"></div>
+        </div>
+
+        <!-- PANTALLA 7: INFORME FINAL -->
+        <div class="screen report-screen" data-screen="informe">
+            <div class="report-header">
+                <div class="report-headline" id="informe-headline">Tu marca hoy</div>
+            </div>
+
+            <div class="report-content">
+                <div class="report-section">
+                    <div class="report-section-title">Fortaleza Percibida</div>
+                    <div class="report-section-text" id="fortaleza-text"></div>
+                </div>
+
+                <div class="report-section">
+                    <div class="report-section-title">Señal de Diferenciación</div>
+                    <div class="report-section-text" id="diferenciacion-text"></div>
+                </div>
+
+                <div class="report-section">
+                    <div class="report-section-title">Punto Ciego</div>
+                    <div class="report-section-text" id="punto-ciego-text"></div>
+                </div>
+
+                <div class="score-card">
+                    <div class="score-label">Brand Consistency Score</div>
+                    <div class="score-number" id="score-number">78</div>
+                    <div class="score-text">Coherencia de marca</div>
+                </div>
+
+                <div class="brand-statement-card">
+                    <div class="brand-statement-label">Tu frase de marca</div>
+                    <div class="brand-statement-text" id="statement-final"></div>
+                </div>
+
+                <div class="recommendations">
+                    <div class="recommendations-title">Próximos Pasos</div>
+                    <div id="recomendaciones-display"></div>
+                </div>
+
+                <div class="closing-statement" id="closing-statement"></div>
+
+                <button onclick="descargarPDF()" class="button-download-pdf">
+                    <span class="pdf-icon">📥</span>
+                    Descargar mi reporte en PDF
+                </button>
+
+                <button onclick="goToScreen('intro')" class="button-secondary">Comenzar de nuevo</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // STATE
+        let state = {
+            respuesta1: "",
+            respuesta2: "",
+            respuesta3: "",
+            compañeros: [],
+            patron: "",
+            fraseMarca: "",
+            fraseSimple: "",
+            informe: null
+        };
+
+        // NAVEGACIÓN
+        function goToScreen(screen) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.querySelector(`[data-screen="${screen}"]`).classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        // VALIDACIÓN AUTOPERCEPCIÓN
+        function validarAutopercepcion() {
+            const r1 = document.getElementById('respuesta1').value.trim();
+            const r2 = document.getElementById('respuesta2').value.trim();
+            const r3 = document.getElementById('respuesta3').value.trim();
+
+            if (!r1 || !r2 || !r3) {
+                alert('Por favor completa todas las respuestas');
+                return;
+            }
+
+            state.respuesta1 = r1;
+            state.respuesta2 = r2;
+            state.respuesta3 = r3;
+
+            goToScreen('feedback');
+        }
+
+        // VALIDACIÓN FEEDBACK
+        function validarFeedback() {
+            const companeros = [];
+
+            for (let i = 1; i <= 3; i++) {
+                const nombre = document.getElementById(`comp${i}_nombre`).value.trim();
+                const r1 = document.getElementById(`comp${i}_respuesta1`).value.trim();
+                const r2 = document.getElementById(`comp${i}_respuesta2`).value.trim();
+                const r3 = document.getElementById(`comp${i}_respuesta3`).value.trim();
+
+                if (!nombre || !r1 || !r2 || !r3) {
+                    alert(`Por favor completa todas las respuestas del compañero ${i}`);
+                    return;
+                }
+
+                companeros.push({ nombre, r1, r2, r3 });
+            }
+
+            state.compañeros = companeros;
+            mostrarEspejo();
+            goToScreen('espejo');
+        }
+
+        // MOSTRAR ESPEJO
+        function mostrarEspejo() {
+            const autoperDiv = document.getElementById('autopercepciones-display');
+            autoperDiv.innerHTML = `
+                <div class="response-item"><strong>Razón de elección:</strong> ${state.respuesta1}</div>
+                <div class="response-item"><strong>Diferenciador:</strong> ${state.respuesta2}</div>
+                <div class="response-item"><strong>Tipo de cliente:</strong> ${state.respuesta3}</div>
+            `;
+
+            const feedbackDiv = document.getElementById('feedback-display');
+            let feedbackHTML = '';
+            state.compañeros.forEach(c => {
+                feedbackHTML += `
+                    <div style="margin-bottom: 16px;">
+                        <div style="font-weight: 600; color: #c41e3a; margin-bottom: 8px;">${c.nombre}</div>
+                        <div class="response-item"><strong>Confianza:</strong> ${c.r1}</div>
+                        <div class="response-item"><strong>Diferencia:</strong> ${c.r2}</div>
+                        <div class="response-item"><strong>Mejora:</strong> ${c.r3}</div>
+                    </div>
+                `;
+            });
+            feedbackDiv.innerHTML = feedbackHTML;
+        }
+
+        // VALIDACIÓN ESPEJO
+        function validarEspejo() {
+            const patron = document.getElementById('patron-insight').value.trim();
+            if (!patron) {
+                alert('Por favor escribe los patrones que observas');
+                return;
+            }
+            state.patron = patron;
+            goToScreen('construccion');
+        }
+
+        // VALIDACIÓN CONSTRUCCIÓN
+        function validarConstruccion() {
+            const frase = document.getElementById('frase-marca').value.trim();
+            const simple = document.getElementById('frase-simple').value.trim();
+
+            if (!frase || !simple) {
+                alert('Por favor completa ambas frases');
+                return;
+            }
+
+            state.fraseMarca = frase;
+            state.fraseSimple = simple;
+
+            iniciarAnalisis();
+        }
+
+        // ANÁLISIS FICTICIO
+        function iniciarAnalisis() {
+            goToScreen('analisis');
+
+            const messages = [
+                "Revisando autopercepción…",
+                "Detectando patrones repetidos…",
+                "Comparando feedback externo…",
+                "Evaluando claridad del mensaje…",
+                "Construyendo informe final…"
+            ];
+
+            const progressBar = document.getElementById('progress-bar');
+            const statusDiv = document.getElementById('status-messages');
+            let progress = 0;
+            let messageIndex = 0;
+
+            const interval = setInterval(() => {
+                progress += Math.random() * 25;
+                if (progress > 100) progress = 100;
+
+                progressBar.style.width = progress + '%';
+
+                if (messageIndex < messages.length && progress > (messageIndex + 1) * 20) {
+                    const msg = document.createElement('div');
+                    msg.className = 'status-message';
+                    msg.textContent = messages[messageIndex];
+                    statusDiv.appendChild(msg);
+                    messageIndex++;
+                }
+
+                if (progress >= 100) {
+                    clearInterval(interval);
+                    setTimeout(() => {
+                        generarInforme();
+                        goToScreen('informe');
+                    }, 500);
+                }
+            }, 300);
+        }
+
+        // LÓGICA DE ANÁLISIS
+        function generarInforme() {
+            const datos = {
+                autopercepcion: [state.respuesta1, state.respuesta2, state.respuesta3],
+                feedback: state.compañeros,
+                fraseMarca: state.fraseMarca,
+                fraseSimple: state.fraseSimple,
+                patron: state.patron
+            };
+
+            const analisis = analizarDatos(datos);
+            state.informe = analisis;
+            mostrarInforme(analisis);
+        }
+
+        function analizarDatos(datos) {
+            // Palabras genéricas
+            const palabrasGenéricas = ['responsable', 'comprometido', 'profesional', 'confiable', 'trabajador', 'dedicado', 'serio', 'amable'];
+
+            // Detectar palabras repetidas en feedback
+            const allFeedback = datos.feedback.map(c => (c.r1 + ' ' + c.r2 + ' ' + c.r3).toLowerCase()).join(' ');
+            const allAutoper = datos.autopercepcion.join(' ').toLowerCase();
+
+            let palabrasClaveRepetidas = [];
+            const palabras = allFeedback.split(/\s+/);
+            const conteo = {};
+
+            palabras.forEach(p => {
+                if (p.length > 4) {
+                    conteo[p] = (conteo[p] || 0) + 1;
+                }
+            });
+
+            Object.entries(conteo)
+                .filter(([w, c]) => c >= 2)
+                .sort((a, b) => b[1] - a[1])
+                .slice(0, 3)
+                .forEach(([w]) => palabrasClaveRepetidas.push(w));
+
+            // Calcular score
+            let score = 50;
+
+            // Alineación entre autopercepción y feedback
+            const alineacion = allAutoper.split(/\s+/).filter(p => allFeedback.includes(p)).length;
+            score += Math.min(alineacion * 2, 15);
+
+            // Especificidad
+            if (datos.fraseMarca.length > 100) score += 10;
+            if (!datos.fraseMarca.toLowerCase().match(/responsable|profesional|dedicado/)) score += 5;
+
+            // Diferenciación clara
+            if (palabrasClaveRepetidas.length >= 2) score += 10;
+
+            // Coherencia interna
+            if (datos.patron.length > 80) score += 8;
+
+            // Capturar si hay mentión a mejoras
+            const mejoras = datos.feedback.map(c => c.r3).filter(m => m.length > 10);
+            if (mejoras.length === 0) score += 5; // Pocos puntos de mejora = mejor
+
+            score = Math.min(Math.max(score, 45), 95);
+
+            return {
+                score: Math.round(score),
+                palabrasClaveRepetidas,
+                tieneEspecificidad: datos.fraseMarca.length > 100,
+                alineacion,
+                mejoras
+            };
+        }
+
+        function mostrarInforme(analisis) {
+            // Titular
+            const titulares = [
+                "Tu marca hoy",
+                "Esta es la impresión que estás dejando",
+                "Así te está leyendo el mercado"
+            ];
+            document.getElementById('informe-headline').textContent = titulares[Math.floor(Math.random() * titulares.length)];
+
+            // Fortaleza
+            const fortalezas = [
+                `Tu fortaleza más marcada está en la <strong>confianza</strong>. Los compañeros repiten que pueden confiar en ti, especialmente en ${analisis.palabrasClaveRepetidas[0] || 'tus capacidades'}. Eso es oro puro.`,
+                `Lo que sobresale es tu <strong>solidez</strong>. Tus compañeros ven consistencia entre lo que dices y lo que haces. Ese es tu punto más fuerte.`,
+                `Tu <strong>diferenciador natural</strong> es la conexión personal. El feedback externo muestra que la gente se siente cómoda contigo, y eso es una fortaleza que muchos asesores no tienen.`
+            ];
+            document.getElementById('fortaleza-text').innerHTML = fortalezas[Math.floor(Math.random() * fortalezas.length)];
+
+            // Diferenciación
+            const diferenciaciones = [
+                `Para que realmente destaque, convierte tu ${analisis.palabrasClaveRepetidas[0] || 'fortaleza'} en tu argumento de venta. No digas "soy profesional". Di exactamente cómo aplicas eso con tus clientes.`,
+                `Tu diferenciador está en los detalles. Mientras otros hablan de "servicio al cliente", tú necesitas contar la historia específica de cómo lo haces diferente.`,
+                `Lo que te hace único no es lo que haces, sino <strong>cómo lo haces</strong>. Ese detalle es lo que convierte clientes ocasionales en clientes de por vida.`
+            ];
+            document.getElementById('diferenciacion-text').innerHTML = diferenciaciones[Math.floor(Math.random() * diferenciaciones.length)];
+
+            // Punto ciego
+            const puntosC = [
+                analisis.tieneEspecificidad
+                    ? `Tu frase suena clara, pero asegúrate de que <strong>tu cliente ideal</strong> se vea reflejado en ella. A veces la claridad falta cuando el mensaje es muy general.`
+                    : `Tu propuesta aún suena demasiado genérica. Especifica <strong>para quién</strong> eres el mejor, no solo <strong>qué</strong> haces.`,
+                analisis.mejoras.length > 1
+                    ? `Hay un patrón de mejora recurrente en el feedback. Eso es una brecha: lo que crees proyectar, pero los demás no mencionan. Necesitas trabajar en eso.`
+                    : `Tu consistencia es tu punto fuerte, pero corre el riesgo de volverse invisible. ¿Qué aspecto tuyo podría ser aún más destacado?`
+            ];
+            document.getElementById('punto-ciego-text').innerHTML = puntosC[0];
+
+            // Score
+            document.getElementById('score-number').textContent = analisis.score;
+
+            // Frase de marca
+            document.getElementById('statement-final').textContent = state.fraseMarca;
+
+            // Recomendaciones
+            const recomendaciones = generarRecomendaciones(analisis);
+            let recomHTML = '';
+            recomendaciones.forEach(r => {
+                recomHTML += `<div class="recommendation-item">${r}</div>`;
+            });
+            document.getElementById('recomendaciones-display').innerHTML = recomHTML;
+
+            // Cierre
+            document.getElementById('closing-statement').innerHTML = 
+                'La mayoría de los asesores compiten por precio porque no saben explicar por qué son distintos.<br>Tú ya tienes un punto de partida.';
+        }
+
+        function generarRecomendaciones(analisis) {
+            const recomendaciones = [];
+
+            if (analisis.tieneEspecificidad) {
+                recomendaciones.push('Usa esta frase exacta cuando te presentes. Hazla tuya.');
+            } else {
+                recomendaciones.push('Vuelve a tu frase y sé más específico. ¿A quién le aplica esto?');
+            }
+
+            if (analisis.palabrasClaveRepetidas.length > 0) {
+                recomendaciones.push(`Construye contenido alrededor de "${analisis.palabrasClaveRepetidas[0]}". Ese es tu diferenciador.`);
+            } else {
+                recomendaciones.push('Busca más feedback. Necesitas identificar qué te hace diferente.');
+            }
+
+            if (analisis.score > 75) {
+                recomendaciones.push('Tu marca está clara. Ahora docúmentala en tu LinkedIn y en tus presentaciones.');
+            } else {
+                recomendaciones.push('Aún hay trabajo por hacer. Pregúntales a más clientes qué valoran en ti.');
+            }
+
+            return recomendaciones;
+        }
+
+        // DESCARGAR PDF
+        function descargarPDF() {
+            try {
+                const fortaleza = document.getElementById('fortaleza-text').textContent;
+                const diferenciacion = document.getElementById('diferenciacion-text').textContent;
+                const puntoCiego = document.getElementById('punto-ciego-text').textContent;
+                const score = document.getElementById('score-number').textContent;
+                const statement = document.getElementById('statement-final').textContent;
+                
+                const recomendacionesDiv = document.getElementById('recomendaciones-display');
+                const items = recomendacionesDiv.querySelectorAll('.recommendation-item');
+                let recomendaciones = [];
+                items.forEach(item => {
+                    recomendaciones.push(item.textContent.trim());
+                });
+
+                const fecha = new Date().toLocaleDateString('es-ES');
+
+                const contenido = `
+                    <html>
+                    <head>
+                        <meta charset="UTF-8">
+                        <title>Marca Personal 360</title>
+                    </head>
+                    <body style="font-family: Arial, sans-serif; color: #333;">
+                        <div style="text-align: center; margin-bottom: 40px; border-bottom: 3px solid #c41e3a; padding-bottom: 30px;">
+                            <h1 style="color: #c41e3a; font-size: 32px; margin: 0 0 10px 0;">Marca Personal 360°</h1>
+                            <p style="color: #666; font-size: 14px; margin: 0;">Reporte generado: ${fecha}</p>
+                        </div>
+
+                        <div style="margin-bottom: 40px;">
+                            <h2 style="color: #c41e3a; font-size: 14px; text-transform: uppercase; margin: 0 0 15px 0; letter-spacing: 1px;">Fortaleza Percibida</h2>
+                            <p style="font-size: 13px; line-height: 1.8; color: #333; margin: 0;">
+                                ${fortaleza}
+                            </p>
+                        </div>
+
+                        <div style="margin-bottom: 40px;">
+                            <h2 style="color: #c41e3a; font-size: 14px; text-transform: uppercase; margin: 0 0 15px 0; letter-spacing: 1px;">Señal de Diferenciación</h2>
+                            <p style="font-size: 13px; line-height: 1.8; color: #333; margin: 0;">
+                                ${diferenciacion}
+                            </p>
+                        </div>
+
+                        <div style="margin-bottom: 40px;">
+                            <h2 style="color: #c41e3a; font-size: 14px; text-transform: uppercase; margin: 0 0 15px 0; letter-spacing: 1px;">Punto Ciego</h2>
+                            <p style="font-size: 13px; line-height: 1.8; color: #333; margin: 0;">
+                                ${puntoCiego}
+                            </p>
+                        </div>
+
+                        <div style="background: #c41e3a; color: white; padding: 25px; border-radius: 8px; margin-bottom: 40px; text-align: center;">
+                            <div style="font-size: 12px; opacity: 0.9; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 1px;">Brand Consistency Score</div>
+                            <div style="font-size: 48px; font-weight: bold; margin-bottom: 5px;">${score}</div>
+                            <div style="font-size: 13px; opacity: 0.9;">Coherencia de marca</div>
+                        </div>
+
+                        <div style="background: #f5f3ff; border: 2px solid #c41e3a; border-radius: 8px; padding: 25px; margin-bottom: 40px; text-align: center;">
+                            <div style="font-size: 12px; color: #c41e3a; font-weight: bold; margin-bottom: 15px; text-transform: uppercase; letter-spacing: 1px;">Tu Frase de Marca</div>
+                            <div style="font-size: 15px; font-weight: 600; color: #1a1a1a; line-height: 1.6;">
+                                ${statement}
+                            </div>
+                        </div>
+
+                        <div style="margin-bottom: 40px;">
+                            <h2 style="color: #c41e3a; font-size: 14px; text-transform: uppercase; margin: 0 0 15px 0; letter-spacing: 1px;">Próximos Pasos</h2>
+                            <ol style="font-size: 13px; line-height: 1.8; color: #333; margin: 0; padding-left: 20px;">
+                                ${recomendaciones.map(r => `<li style="margin-bottom: 10px;">${r}</li>`).join('')}
+                            </ol>
+                        </div>
+
+                        <div style="background: #f5f5f5; border-radius: 8px; padding: 20px; font-size: 12px; line-height: 1.8; color: #333; text-align: center; font-style: italic;">
+                            La mayoría de los asesores compiten por precio porque no saben explicar por qué son distintos.<br>
+                            <strong>Tú ya tienes un punto de partida.</strong>
+                        </div>
+                    </body>
+                    </html>
+                `;
+
+                const element = document.createElement('div');
+                element.innerHTML = contenido;
+
+                const opt = {
+                    margin: 10,
+                    filename: 'Marca-Personal-360.pdf',
+                    image: { type: 'jpeg', quality: 0.98 },
+                    html2canvas: { scale: 2, logging: false, useCORS: true },
+                    jsPDF: { orientation: 'portrait', unit: 'mm', format: 'a4' }
+                };
+
+                html2pdf().set(opt).from(element).save().catch(error => {
+                    console.error('Error al generar PDF:', error);
+                    alert('No se pudo descargar el PDF. Intenta nuevamente.');
+                });
+
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Hubo un error al descargar el PDF');
+            }
+        }
+    </script>
+</body>
+</html>
