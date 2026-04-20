@@ -38,14 +38,16 @@
         }
 
         .screen {
-            display: none;
+            display: none !important;
             padding: 48px 36px;
             flex: 1;
             animation: fadeIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            width: 100%;
+            height: auto;
         }
 
         .screen.active {
-            display: flex;
+            display: flex !important;
             flex-direction: column;
         }
 
@@ -1119,11 +1121,11 @@
         // DESCARGAR PDF
         function descargarPDF() {
             try {
-                const fortaleza = document.getElementById('fortaleza-text').textContent;
-                const diferenciacion = document.getElementById('diferenciacion-text').textContent;
-                const puntoCiego = document.getElementById('punto-ciego-text').textContent;
-                const score = document.getElementById('score-number').textContent;
-                const statement = document.getElementById('statement-final').textContent;
+                const fortaleza = document.getElementById('fortaleza-text').textContent.trim();
+                const diferenciacion = document.getElementById('diferenciacion-text').textContent.trim();
+                const puntoCiego = document.getElementById('punto-ciego-text').textContent.trim();
+                const score = document.getElementById('score-number').textContent.trim();
+                const statement = document.getElementById('statement-final').textContent.trim();
                 
                 const recomendacionesDiv = document.getElementById('recomendaciones-display');
                 const items = recomendacionesDiv.querySelectorAll('.recommendation-item');
@@ -1133,14 +1135,11 @@
                 });
 
                 const fecha = new Date().toLocaleDateString('es-ES');
-
-                const contenido = `
-                    <html>
-                    <head>
-                        <meta charset="UTF-8">
-                        <title>Marca Personal 360</title>
-                    </head>
-                    <body style="font-family: Arial, sans-serif; color: #333;">
+                
+                // Crear elemento temporal con toda la información
+                const tempElement = document.createElement('div');
+                tempElement.innerHTML = `
+                    <div style="font-family: Arial, sans-serif; color: #333; padding: 40px;">
                         <div style="text-align: center; margin-bottom: 40px; border-bottom: 3px solid #c41e3a; padding-bottom: 30px;">
                             <h1 style="color: #c41e3a; font-size: 32px; margin: 0 0 10px 0;">Marca Personal 360°</h1>
                             <p style="color: #666; font-size: 14px; margin: 0;">Reporte generado: ${fecha}</p>
@@ -1182,38 +1181,42 @@
 
                         <div style="margin-bottom: 40px;">
                             <h2 style="color: #c41e3a; font-size: 14px; text-transform: uppercase; margin: 0 0 15px 0; letter-spacing: 1px;">Próximos Pasos</h2>
-                            <ol style="font-size: 13px; line-height: 1.8; color: #333; margin: 0; padding-left: 20px;">
-                                ${recomendaciones.map(r => `<li style="margin-bottom: 10px;">${r}</li>`).join('')}
-                            </ol>
+                            <div style="font-size: 13px; line-height: 1.8; color: #333; margin: 0;">
+                                ${recomendaciones.map(r => `<div style="margin-bottom: 10px;">✓ ${r}</div>`).join('')}
+                            </div>
                         </div>
 
                         <div style="background: #f5f5f5; border-radius: 8px; padding: 20px; font-size: 12px; line-height: 1.8; color: #333; text-align: center; font-style: italic;">
                             La mayoría de los asesores compiten por precio porque no saben explicar por qué son distintos.<br>
                             <strong>Tú ya tienes un punto de partida.</strong>
                         </div>
-                    </body>
-                    </html>
+                    </div>
                 `;
 
-                const element = document.createElement('div');
-                element.innerHTML = contenido;
-
+                // Usar html2pdf con el elemento temporal
                 const opt = {
-                    margin: 10,
+                    margin: [10, 10, 10, 10],
                     filename: 'Marca-Personal-360.pdf',
                     image: { type: 'jpeg', quality: 0.98 },
-                    html2canvas: { scale: 2, logging: false, useCORS: true },
-                    jsPDF: { orientation: 'portrait', unit: 'mm', format: 'a4' }
+                    html2canvas: { 
+                        scale: 2, 
+                        logging: false, 
+                        useCORS: true,
+                        allowTaint: true
+                    },
+                    jsPDF: { 
+                        orientation: 'portrait', 
+                        unit: 'mm', 
+                        format: 'a4',
+                        compress: true
+                    }
                 };
 
-                html2pdf().set(opt).from(element).save().catch(error => {
-                    console.error('Error al generar PDF:', error);
-                    alert('No se pudo descargar el PDF. Intenta nuevamente.');
-                });
+                html2pdf().set(opt).from(tempElement).save();
 
             } catch (error) {
-                console.error('Error:', error);
-                alert('Hubo un error al descargar el PDF');
+                console.error('Error al generar PDF:', error);
+                alert('Error al descargar el PDF. Verifica la consola del navegador.');
             }
         }
     </script>
